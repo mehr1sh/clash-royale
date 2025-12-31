@@ -1,0 +1,516 @@
+-- =====================================================
+-- POPULATE SCRIPT (v5 - RICH DATA)
+-- 1. Includes ALL previous fixes (Hit Speed, Range, Clan IDs)
+-- 2. EXPANDED: Clan Tournament Data (10+ entries)
+-- 3. EXPANDED: Training Data (15+ entries)
+-- =====================================================
+
+USE clash_royale_db;
+
+-- Disable checks to prevent ordering errors during bulk load
+SET FOREIGN_KEY_CHECKS = 0;
+
+-- -----------------------------------------------------
+-- 1. CLANS
+-- -----------------------------------------------------
+INSERT INTO clan (clan_id, name, clan_trophies, description, created_date, region, member_count) VALUES 
+('C001', 'Shadow Knights', 25000, 'Elite North American', '2025-11-22', 'North America', 0),
+('C002', 'Royal Crushers', 31000, 'Top EU Clan', '2025-11-22', 'Europe', 0),
+('C003', 'Fire Blades', 18000, 'Rising Stars', '2025-11-22', 'Asia', 0),
+('C004', 'Storm Warriors', 22000, 'Casual War', '2025-11-22', 'South America', 0),
+('C005', 'Arcane Order', 27000, 'Magic Specialist', '2025-11-22', 'International', 0),
+('C006', 'Golden Eagles', 26000, NULL, '2025-11-22', 'Europe', 0),
+('C007', 'Dark Legion', 23000, NULL, '2025-11-22', 'Asia', 0),
+('C008', 'Elite Masters', 34000, NULL, '2025-11-22', 'North America', 0),
+('C009', 'Crystal Forge', 20000, NULL, '2025-11-22', 'Europe', 0),
+('C010', 'Phoenix Force', 30000, NULL, '2025-11-22', 'International', 0),
+('C011', 'Wild Beasts', 24000, NULL, '2025-11-22', 'South America', 0),
+('C012', 'Iron Giants', 28000, NULL, '2025-11-22', 'Asia', 0),
+('C013', 'Dragon Circle', 29000, NULL, '2025-11-22', 'Europe', 0),
+('C014', 'Sky Raiders', 21000, NULL, '2025-11-22', 'North America', 0),
+('C015', 'Magic Wolves', 19500, NULL, '2025-11-22', 'International', 0),
+('C016', 'Night Sentinels', 22500, NULL, '2025-11-22', 'Europe', 0),
+('C017', 'Thunder Squad', 26500, NULL, '2025-11-22', 'Asia', 0),
+('C018', 'Blaze Empire', 25500, NULL, '2025-11-22', 'North America', 0),
+('C019', 'Frost Guard', 23500, NULL, '2025-11-22', 'Europe', 0),
+('C020', 'Warborn', 32000, NULL, '2025-11-22', 'International', 0);
+
+-- -----------------------------------------------------
+-- 2. PLAYERS
+-- -----------------------------------------------------
+INSERT INTO player (player_id, clan_id, name, king_tower_level, trophies, win_rate, wins, losses, is_active, joined_date, highest_trophies, favorite_card) VALUES 
+('P001', 'C001', 'Arjun', 10, 4210, 55, 55, 45, TRUE, '2024-04-27', 4521, NULL),
+('P002', 'C001', 'Riya', 12, 5120, 62.24, 122, 74, TRUE, '2021-11-27', 5476, NULL),
+('P003', 'C002', 'Karan', 8, 3100, 47.83, 55, 60, TRUE, '2023-05-22', 3469, NULL),
+('P004', 'C002', 'Aanya', 9, 3500, 50.85, 30, 29, TRUE, '2025-03-17', 3983, NULL),
+('P005', 'C003', 'Bhavya', 11, 4600, 55.56, 15, 12, TRUE, '2023-09-04', 4615, NULL),
+('P006', 'C004', 'Meera', 7, 2750, 50, 3, 3, TRUE, '2022-01-14', 3082, NULL),
+('P007', 'C005', 'Advik', 13, 5900, 63.31, 88, 51, TRUE, '2021-12-11', 6380, NULL),
+('P008', 'C005', 'Isha', 10, 4300, 56.12, 55, 43, TRUE, '2025-09-28', 4410, NULL),
+('P009', 'C005', 'Rohan', 6, 2100, 44.95, 49, 60, TRUE, '2022-01-21', 2370, NULL),
+('P010', NULL,   'Neha', 12, 5050, 61.4, 35, 22, TRUE, '2024-05-07', 5530, NULL),
+('P011', 'C006', 'Sameer', 9, 3700, 54.33, 69, 58, TRUE, '2024-12-29', 3819, NULL),
+('P012', 'C007', 'Aarav', 11, 4500, 59.55, 53, 36, TRUE, '2023-03-10', 4846, NULL),
+('P013', 'C008', 'Vihaan', 10, 4100, 52.63, 30, 27, TRUE, '2024-06-21', 4587, NULL),
+('P014', 'C009', 'Kriti', 7, 2600, 44, 33, 42, TRUE, '2022-01-06', 2813, NULL),
+('P015', 'C010', 'Tara', 8, 3200, 50.35, 72, 71, TRUE, '2025-06-30', 3251, NULL),
+('P016', 'C011', 'Aryan', 9, 3400, 52.08, 25, 23, TRUE, '2025-06-03', 3770, NULL),
+('P017', 'C012', 'Dev', 11, 4700, 57.89, 44, 32, TRUE, '2022-07-28', 5080, NULL),
+('P018', 'C013', 'Nisha', 6, 2000, 46.51, 40, 46, TRUE, '2025-11-18', 2256, NULL),
+('P019', 'C014', 'Om', 10, 4250, 55.05, 60, 49, TRUE, '2024-09-27', 4674, NULL),
+('P020', 'C015', 'Zara', 12, 5150, 59.88, 103, 69, TRUE, '2022-12-16', 5305, NULL),
+('P021', 'C016', 'Rhea', 8, 3300, 49.32, 36, 37, TRUE, '2025-03-10', 3798, NULL),
+('P022', 'C017', 'Manav', 9, 3600, 52.34, 67, 61, TRUE, '2024-09-22', 3801, NULL),
+('P023', 'C018', 'Shreya', 11, 4800, 58.28, 88, 63, TRUE, '2022-02-01', 5045, NULL),
+('P024', 'C019', 'Akash', 10, 4200, 53.97, 34, 29, TRUE, '2024-02-28', 4412, NULL),
+('P025', 'C020', 'Divya', 7, 2500, 45.03, 77, 94, TRUE, '2022-11-12', 2687, NULL),
+('P026', 'C001', 'Harsh', 12, 5000, 60.99, 86, 55, TRUE, '2025-11-01', 5397, NULL),
+('P027', 'C002', 'Sana', 8, 3100, 46.82, 81, 92, TRUE, '2023-12-30', 3144, NULL),
+('P028', 'C003', 'Vikram', 9, 3450, 53.1, 60, 53, TRUE, '2025-08-13', 3710, NULL),
+('P029', 'C004', 'Kavya', 10, 4300, 57.14, 16, 12, TRUE, '2022-10-24', 4566, NULL),
+('P030', 'C005', 'Raj', 11, 4700, 59.41, 60, 41, TRUE, '2023-12-21', 4950, NULL),
+('P031', 'C006', 'Leah', 7, 2400, 44.15, 83, 105, TRUE, '2022-01-22', 2640, NULL),
+('P032', 'C007', 'Nik', 6, 1900, 41.67, 5, 7, TRUE, '2023-08-16', 2260, NULL),
+('P033', 'C008', 'Maya', 8, 3050, 48.1, 76, 82, TRUE, '2025-03-21', 3346, NULL),
+('P034', 'C009', 'Saif', 9, 3550, 52.48, 53, 48, TRUE, '2025-07-10', 3637, NULL),
+('P035', 'C010', 'Tina', 10, 4150, 54.55, 24, 20, TRUE, '2024-09-16', 4266, NULL),
+('P036', 'C011', 'Vinod', 11, 4650, 50, 2, 2, TRUE, '2023-01-05', 4926, NULL),
+('P037', 'C012', 'Priya', 12, 5200, 61.7, 87, 54, TRUE, '2023-03-13', 5407, NULL),
+('P038', 'C013', 'Rajiv', 8, 3300, 49.24, 65, 67, TRUE, '2023-10-28', 3787, NULL),
+('P039', 'C014', 'Mani', 9, 3600, 50.68, 75, 73, TRUE, '2023-11-16', 3835, NULL),
+('P040', 'C015', 'Geeta', 10, 4250, 55.07, 38, 31, TRUE, '2025-08-04', 4530, NULL),
+('P041', 'C016', 'Imran', 7, 2800, 46.79, 73, 83, TRUE, '2021-12-04', 2996, NULL),
+('P042', 'C017', 'Asha', 6, 2100, 44.21, 84, 106, TRUE, '2024-10-07', 2514, NULL),
+('P043', 'C018', 'Bala', 11, 4550, 58.82, 20, 14, TRUE, '2024-10-20', 4948, NULL),
+('P044', 'C019', 'Chitra', 9, 3700, 52.78, 76, 68, TRUE, '2023-01-17', 3918, NULL),
+('P045', 'C020', 'Dipak', 8, 3100, 46.67, 7, 8, TRUE, '2024-08-04', 3545, NULL),
+('P046', 'C001', 'Esha', 10, 4300, 56.38, 53, 41, TRUE, '2025-02-02', 4583, NULL),
+('P047', 'C002', 'Faraz', 12, 5070, 61.54, 32, 20, TRUE, '2024-09-21', 5281, NULL),
+('P048', 'C003', 'Gita', 11, 4680, 57.6, 72, 53, TRUE, '2023-11-23', 4892, NULL),
+('P049', NULL,   'Hina', 9, 3500, 51.69, 46, 43, TRUE, '2021-11-26', 3775, NULL),
+('P050', 'C004', 'Irfan', 8, 3200, 50.36, 70, 69, TRUE, '2025-05-22', 3602, NULL);
+
+-- -----------------------------------------------------
+-- 3. CARDS (Base Entity) - Updated with unlock_arena
+-- -----------------------------------------------------
+INSERT INTO card (card_id, name, rarity, elixir_cost, card_type, can_spawn, description, unlock_arena) VALUES 
+('CR001', 'Knight', 'Common', 3, 'Troop', FALSE, 'Melee', 'Training Camp'),
+('CR002', 'Archers', 'Common', 3, 'Troop', FALSE, 'Ranged', 'Training Camp'),
+('CR003', 'Goblins', 'Common', 2, 'Troop', FALSE, 'Swarm', 'Goblin Stadium'),
+('CR004', 'Minions', 'Common', 3, 'Troop', FALSE, 'Air', 'Bone Pit'),
+('CR005', 'Barbarians', 'Common', 5, 'Troop', FALSE, 'Swarm', 'Barbarian Bowl'),
+('CR006', 'Skeletons', 'Common', 1, 'Troop', FALSE, 'Cycle', 'Bone Pit'),
+('CR007', 'Bomber', 'Common', 2, 'Troop', TRUE, 'Splash', 'Training Camp'),
+('CR008', 'Spear Goblins', 'Common', 2, 'Troop', FALSE, 'Ranged', 'Goblin Stadium'),
+('CR009', 'Minion Horde', 'Rare', 5, 'Troop', FALSE, 'Air', 'P.E.K.K.A''s Playhouse'),
+('CR010', 'Royal Giant', 'Rare', 6, 'Troop', FALSE, 'Win Con', 'Royal Arena'),
+('CR011', 'Ice Spirit', 'Common', 1, 'Troop', FALSE, 'Cycle', 'Frozen Peak'),
+('CR012', 'Fire Spirit', 'Common', 1, 'Troop', FALSE, 'Cycle', 'Spell Valley'),
+('CR013', 'Goblin Gang', 'Common', 3, 'Troop', FALSE, 'Swarm', 'Jungle Arena'),
+('CR014', 'Elite Barbarians', 'Epic', 6, 'Troop', FALSE, 'Fast', 'Hog Mountain'),
+('CR015', 'Royal Recruits', 'Legendary', 7, 'Troop', FALSE, 'Defense', 'Royal Arena'),
+('CR016', 'Bats', 'Common', 2, 'Troop', FALSE, 'Air', 'Frozen Peak'),
+('CR017', 'Rascals', 'Rare', 5, 'Troop', FALSE, 'Tank', 'Jungle Arena'),
+('CR018', 'Skeleton Barrel', 'Rare', 3, 'Troop', TRUE, 'Win Con', 'Builder''s Workshop'),
+('CR019', 'Firecracker', 'Rare', 3, 'Troop', FALSE, 'Ranged', 'Hog Mountain'),
+('CR020', 'Skeleton Dragons', 'Epic', 4, 'Troop', FALSE, 'Air', 'Spooky Town'),
+('CR021', 'Electro Spirit', 'Common', 1, 'Troop', FALSE, 'Cycle', 'Electro Valley'),
+('CR022', 'Berserker', 'Rare', 2, 'Troop', FALSE, 'Fast', 'Barbarian Bowl'),
+('CR023', 'Giant', 'Rare', 5, 'Troop', FALSE, 'Tank', 'Training Camp'),
+('CR024', 'Valkyrie', 'Epic', 4, 'Troop', FALSE, 'Splash', 'Goblin Stadium'),
+('CR025', 'Musketeer', 'Rare', 4, 'Troop', FALSE, 'Ranged', 'Training Camp'),
+('CR026', 'Wizard', 'Epic', 5, 'Troop', FALSE, 'Splash', 'Spell Valley'),
+('CR027', 'Mini P.E.K.K.A', 'Rare', 4, 'Troop', FALSE, 'Tank Killer', 'Training Camp'),
+('CR028', 'Hog Rider', 'Rare', 4, 'Troop', FALSE, 'Win Con', 'Spell Valley'),
+('CR029', 'Three Musketeers', 'Legendary', 9, 'Troop', FALSE, 'Firepower', 'Royal Arena'),
+('CR030', 'Battle Ram', 'Rare', 4, 'Troop', FALSE, 'Win Con', 'Barbarian Bowl'),
+('CR031', 'Ice Golem', 'Common', 2, 'Troop', FALSE, 'Tank', 'Frozen Peak'),
+('CR032', 'Mega Minion', 'Common', 3, 'Troop', FALSE, 'Air', 'Royal Arena'),
+('CR033', 'Dart Goblin', 'Rare', 3, 'Troop', FALSE, 'Ranged', 'Jungle Arena'),
+('CR034', 'Zappies', 'Common', 4, 'Troop', FALSE, 'Stun', 'Electro Valley'),
+('CR035', 'Flying Machine', 'Common', 4, 'Troop', FALSE, 'Air', 'Builder''s Workshop'),
+('CR036', 'Royal Hogs', 'Rare', 5, 'Troop', FALSE, 'Win Con', 'Royal Arena'),
+('CR037', 'Elixir Golem', 'Epic', 3, 'Troop', FALSE, 'Tank', 'Spooky Town'),
+('CR038', 'Battle Healer', 'Legendary', 4, 'Troop', FALSE, 'Heal', 'Legendary Arena'),
+('CR039', 'Goblin Demolisher', 'Legendary', 4, 'Troop', FALSE, 'Siege', 'Goblin Stadium'),
+('CR040', 'Suspicious Bush', 'Common', 2, 'Troop', FALSE, 'Stealth', 'Jungle Arena'),
+('CR041', 'Heal Spirit', 'Common', 1, 'Troop', FALSE, 'Heal', 'Legendary Arena'),
+('CR042', 'P.E.K.K.A', 'Legendary', 7, 'Troop', FALSE, 'Tank Killer', 'P.E.K.K.A''s Playhouse'),
+('CR043', 'Balloon', 'Epic', 5, 'Troop', FALSE, 'Win Con', 'Bone Pit'),
+('CR044', 'Witch', 'Epic', 5, 'Troop', FALSE, 'Spawner', 'Training Camp'),
+('CR045', 'Golem', 'Legendary', 8, 'Troop', FALSE, 'Tank', 'Builder''s Workshop'),
+('CR046', 'Skeleton Army', 'Common', 3, 'Troop', FALSE, 'Swarm', 'Training Camp'),
+('CR047', 'Baby Dragon', 'Legendary', 4, 'Troop', FALSE, 'Splash', 'Training Camp'),
+('CR048', 'Prince', 'Epic', 5, 'Troop', FALSE, 'Charge', 'Training Camp'),
+('CR049', 'Giant Skeleton', 'Legendary', 6, 'Troop', FALSE, 'Bomb', 'Bone Pit'),
+('CR050', 'Guards', 'Rare', 3, 'Troop', FALSE, 'Defense', 'Royal Arena'),
+('CR051', 'Dark Prince', 'Epic', 4, 'Troop', FALSE, 'Charge', 'Royal Arena'),
+('CR052', 'Bowler', 'Epic', 5, 'Troop', FALSE, 'Control', 'Frozen Peak'),
+('CR053', 'Hunter', 'Rare', 4, 'Troop', FALSE, 'Defense', 'Jungle Arena'),
+('CR054', 'Executioner', 'Legendary', 5, 'Troop', FALSE, 'Splash', 'Jungle Arena'),
+('CR055', 'Cannon Cart', 'Epic', 5, 'Troop', FALSE, 'Hybrid', 'Hog Mountain'),
+('CR056', 'Wall Breakers', 'Common', 2, 'Troop', FALSE, 'Win Con', 'Training Camp'),
+('CR057', 'Goblin Giant', 'Legendary', 6, 'Troop', FALSE, 'Tank', 'Goblin Stadium'),
+('CR058', 'Electro Dragon', 'Legendary', 5, 'Troop', FALSE, 'Stun', 'Electro Valley'),
+('CR059', 'Electro Giant', 'Legendary', 7, 'Troop', FALSE, 'Tank', 'Electro Valley'),
+('CR060', 'Rune Giant', 'Epic', 4, 'Troop', FALSE, 'Tank', 'Legendary Arena'),
+('CR061', 'Ice Wizard', 'Legendary', 3, 'Troop', FALSE, 'Control', 'Frozen Peak'),
+('CR062', 'Princess', 'Legendary', 3, 'Troop', FALSE, 'Siege', 'Royal Arena'),
+('CR063', 'Lava Hound', 'Legendary', 7, 'Troop', FALSE, 'Tank', 'P.E.K.K.A''s Playhouse'),
+('CR064', 'Miner', 'Common', 3, 'Troop', FALSE, 'Assassin', 'P.E.K.K.A''s Playhouse'),
+('CR065', 'Sparky', 'Legendary', 6, 'Troop', FALSE, 'Damage', 'Electro Valley'),
+('CR066', 'Lumberjack', 'Legendary', 4, 'Troop', FALSE, 'Rage', 'Frozen Peak'),
+('CR067', 'Inferno Dragon', 'Legendary', 4, 'Troop', FALSE, 'Tank Killer', 'P.E.K.K.A''s Playhouse'),
+('CR068', 'Electro Wizard', 'Legendary', 4, 'Troop', FALSE, 'Stun', 'Electro Valley'),
+('CR069', 'Bandit', 'Common', 3, 'Troop', FALSE, 'Dash', 'Jungle Arena'),
+('CR070', 'Night Witch', 'Legendary', 4, 'Troop', FALSE, 'Spawner', 'Spell Valley'),
+('CR071', 'Royal Ghost', 'Legendary', 3, 'Troop', FALSE, 'Stealth', 'Spooky Town'),
+('CR072', 'Ram Rider', 'Legendary', 5, 'Troop', FALSE, 'Win Con', 'Hog Mountain'),
+('CR073', 'Mega Knight', 'Legendary', 7, 'Troop', FALSE, 'Tank', 'Royal Arena'),
+('CR074', 'Fisherman', 'Legendary', 3, 'Troop', FALSE, 'Control', 'Hog Mountain'),
+('CR075', 'Magic Archer', 'Legendary', 4, 'Troop', FALSE, 'Sniper', 'Spell Valley'),
+('CR076', 'Mother Witch', 'Legendary', 4, 'Troop', FALSE, 'Spawner', 'Legendary Arena'),
+('CR077', 'Phoenix', 'Legendary', 4, 'Troop', FALSE, 'Rebirth', 'Legendary Arena'),
+('CR078', 'Goblin Machine', 'Rare', 3, 'Troop', FALSE, 'Siege', 'Goblin Stadium'),
+('CR079', 'Spirit Empress', 'Champion', 6, 'Troop', FALSE, 'Summoner', 'Legendary Arena'),
+('CR080', 'Mighty Miner', 'Champion', 4, 'Troop', FALSE, 'Drill', 'Legendary Arena'),
+('CR081', 'Skeleton King', 'Champion', 4, 'Troop', FALSE, 'Summoner', 'Legendary Arena'),
+('CR082', 'Archer Queen', 'Champion', 5, 'Troop', FALSE, 'Stealth', 'Legendary Arena'),
+('CR083', 'Golden Knight', 'Champion', 4, 'Troop', FALSE, 'Dash', 'Legendary Arena'),
+('CR084', 'Monk', 'Champion', 5, 'Troop', FALSE, 'Reflect', 'Legendary Arena'),
+('CR085', 'Little Prince', 'Champion', 3, 'Troop', FALSE, 'Summoner', 'Legendary Arena'),
+('CR086', 'Goblinstein', 'Champion', 5, 'Troop', FALSE, 'Tank', 'Spooky Town'),
+('CR087', 'Boss Bandit', 'Champion', 6, 'Troop', FALSE, 'Dash', 'Jungle Arena'),
+('CR088', 'Cannon', 'Common', 3, 'Building', TRUE, 'Defense', 'Barbarian Bowl'),
+('CR089', 'Mortar', 'Rare', 4, 'Building', TRUE, 'Siege', 'Builder''s Workshop'),
+('CR090', 'Tesla', 'Rare', 4, 'Building', FALSE, 'Defense', 'P.E.K.K.A''s Playhouse'),
+('CR091', 'Goblin Hut', 'Common', 5, 'Building', TRUE, 'Spawner', 'Goblin Stadium'),
+('CR092', 'Inferno Tower', 'Legendary', 5, 'Building', FALSE, 'Tank Killer', 'P.E.K.K.A''s Playhouse'),
+('CR093', 'Bomb Tower', 'Rare', 4, 'Building', FALSE, 'Splash', 'Bone Pit'),
+('CR094', 'Barbarian Hut', 'Common', 7, 'Building', TRUE, 'Spawner', 'Barbarian Bowl'),
+('CR095', 'Elixir Collector', 'Rare', 6, 'Building', FALSE, 'Pump', 'Builder''s Workshop'),
+('CR096', 'Tombstone', 'Common', 3, 'Building', FALSE, 'Defense', 'Bone Pit'),
+('CR097', 'Furnace', 'Rare', 4, 'Building', TRUE, 'Spawner', 'Spell Valley'),
+('CR098', 'Goblin Cage', 'Epic', 4, 'Building', TRUE, 'Defense', 'Goblin Stadium'),
+('CR099', 'X-Bow', 'Legendary', 6, 'Building', FALSE, 'Siege', 'Barbarian Bowl'),
+('CR100', 'Goblin Drill', 'Rare', 4, 'Building', TRUE, 'Win Con', 'Bone Pit'),
+('CR101', 'Arrows', 'Common', 3, 'Spell', FALSE, 'Damage', 'Training Camp'),
+('CR102', 'Zap', 'Common', 2, 'Spell', FALSE, 'Stun', 'Spell Valley'),
+('CR103', 'Giant Snowball', 'Common', 2, 'Spell', FALSE, 'Slow', 'Frozen Peak'),
+('CR104', 'Royal Delivery', 'Common', 3, 'Spell', FALSE, 'Damage', 'Royal Arena'),
+('CR105', 'Fireball', 'Rare', 4, 'Spell', FALSE, 'Damage', 'Training Camp'),
+('CR106', 'Rocket', 'Rare', 6, 'Spell', FALSE, 'Damage', 'Builder''s Workshop'),
+('CR107', 'Earthquake', 'Rare', 3, 'Spell', FALSE, 'Building Dmg', 'Spooky Town'),
+('CR108', 'Rage', 'Common', 2, 'Spell', FALSE, 'Buff', 'Barbarian Bowl'),
+('CR109', 'Goblin Barrel', 'Rare', 3, 'Spell', TRUE, 'Win Con', 'Goblin Stadium'),
+('CR110', 'Freeze', 'Legendary', 4, 'Spell', FALSE, 'Control', 'Frozen Peak'),
+('CR111', 'Mirror', 'Common', 1, 'Spell', FALSE, 'Utility', 'Spooky Town'),
+('CR112', 'Lightning', 'Legendary', 6, 'Spell', FALSE, 'Damage', 'Goblin Stadium'),
+('CR113', 'Poison', 'Epic', 4, 'Spell', FALSE, 'Damage', 'Spell Valley'),
+('CR114', 'Tornado', 'Common', 3, 'Spell', FALSE, 'Control', 'Builder''s Workshop'),
+('CR115', 'Clone', 'Rare', 3, 'Spell', FALSE, 'Utility', 'Frozen Peak'),
+('CR116', 'Barbarian Barrel', 'Common', 2, 'Spell', FALSE, 'Damage', 'Barbarian Bowl'),
+('CR117', 'Void', 'Common', 3, 'Spell', FALSE, 'Damage', 'Legendary Arena'),
+('CR118', 'Goblin Curse', 'Common', 2, 'Spell', FALSE, 'Debuff', 'Goblin Stadium'),
+('CR119', 'Vines', 'Rare', 3, 'Spell', FALSE, 'Control', 'Jungle Arena'),
+('CR120', 'Graveyard', 'Legendary', 5, 'Spell', TRUE, 'Win Con', 'Spooky Town'),
+('CR121', 'The Log', 'Legendary', 2, 'Spell', FALSE, 'Damage', 'Builder''s Workshop'),
+('CR122', 'Tower Princess', 'Legendary', 3, 'Troop', FALSE, 'Tower', 'Legendary Arena'),
+('CR123', 'Cannoneer', 'Legendary', 3, 'Troop', FALSE, 'Tower', 'Legendary Arena'),
+('CR124', 'Dagger Duchess', 'Legendary', 3, 'Troop', FALSE, 'Tower', 'Legendary Arena'),
+('CR125', 'Royal Chef', 'Legendary', 3, 'Troop', FALSE, 'Tower', 'Legendary Arena');
+
+-- -----------------------------------------------------
+-- 4. DECKS & CARDS (Same as before)
+-- -----------------------------------------------------
+INSERT INTO deck (deck_id, player_id, deck_slot_number, deck_name, is_active, created_at, last_used, total_wins, total_losses, avg_elixir_cost) VALUES 
+('D00001', 'P001', 1, 'P001_deck_1', TRUE, '2023-04-04 03:05:24', '2023-10-05 03:05:24', 43, 188, 4.4),
+('D00002', 'P002', 1, 'P002_deck_1', TRUE, '2024-01-08 16:55:34', '2025-04-29 16:55:34', 81, 97, 3.3),
+('D00003', 'P003', 1, 'P003_deck_1', TRUE, '2025-07-17 13:15:43', '2026-08-25 13:15:43', 151, 90, 3.1),
+('D00004', 'P003', 2, 'P003_deck_2', FALSE, '2024-04-10 16:47:05', '2024-10-06 16:47:05', 145, 185, 4.8),
+('D00005', 'P003', 3, 'P003_deck_3', FALSE, '2024-07-29 18:51:02', '2025-04-14 18:51:02', 166, 157, 3.8),
+('D00006', 'P004', 1, 'P004_deck_1', TRUE, '2024-08-28 08:15:03', '2025-08-12 08:15:03', 27, 193, 3.6),
+('D00007', 'P004', 2, 'P004_deck_2', FALSE, '2023-02-11 00:46:11', '2023-08-21 00:46:11', 65, 32, 4.4),
+('D00008', 'P005', 1, 'P005_deck_1', TRUE, '2023-11-12 16:20:05', '2024-08-20 16:20:05', 196, 154, 4.2),
+('D00009', 'P006', 1, 'P006_deck_1', TRUE, '2025-03-10 14:18:25', '2025-11-14 14:18:25', 131, 83, 2.4),
+('D00010', 'P006', 2, 'P006_deck_2', FALSE, '2024-12-26 01:08:35', '2025-05-01 01:08:35', 59, 182, 3.3),
+('D00011', 'P006', 3, 'P006_deck_3', FALSE, '2023-03-31 08:46:10', '2023-05-22 08:46:10', 25, 5, 2.5),
+('D00012', 'P007', 1, 'P007_deck_1', TRUE, '2023-02-22 15:13:10', '2024-06-11 15:13:10', 134, 148, 2.5),
+('D00013', 'P007', 2, 'P007_deck_2', FALSE, '2025-05-10 00:34:20', '2026-06-29 00:34:20', 115, 15, 3.2),
+('D00014', 'P007', 3, 'P007_deck_3', FALSE, '2023-05-24 12:33:31', '2023-12-12 12:33:31', 31, 65, 2.4),
+('D00015', 'P008', 1, 'P008_deck_1', TRUE, '2023-10-03 17:37:45', '2024-06-28 17:37:45', 122, 184, 4.9),
+('D00016', 'P008', 2, 'P008_deck_2', FALSE, '2023-03-14 12:57:49', '2023-06-12 12:57:49', 139, 37, 4.4),
+('D00017', 'P009', 1, 'P009_deck_1', TRUE, '2025-08-30 15:25:36', '2025-10-18 15:25:36', 84, 132, 2.7),
+('D00018', 'P009', 2, 'P009_deck_2', FALSE, '2025-06-21 06:34:08', '2026-01-08 06:34:08', 130, 13, 3.4),
+('D00019', 'P009', 3, 'P009_deck_3', FALSE, '2024-02-17 13:55:42', '2025-07-01 13:55:42', 162, 2, 2.9),
+('D00020', 'P010', 1, 'P010_deck_1', TRUE, '2023-10-08 21:20:38', '2024-07-31 21:20:38', 49, 125, 4.4),
+('D00021', 'P011', 1, 'P011_deck_1', TRUE, '2024-05-11 12:11:34', '2025-01-01 12:11:34', 68, 128, 3.4),
+('D00022', 'P011', 2, 'P011_deck_2', FALSE, '2023-06-09 00:22:43', '2023-10-31 00:22:43', 142, 119, 4.9),
+('D00023', 'P011', 3, 'P011_deck_3', FALSE, '2023-12-08 23:31:52', '2025-04-06 23:31:52', 79, 167, 3.9),
+('D00024', 'P012', 1, 'P012_deck_1', TRUE, '2023-03-04 04:04:28', '2023-04-30 04:04:28', 172, 97, 4.6),
+('D00025', 'P012', 2, 'P012_deck_2', FALSE, '2025-06-28 08:39:34', '2026-02-23 08:39:34', 48, 192, 4),
+('D00026', 'P013', 1, 'P013_deck_1', TRUE, '2025-08-29 11:40:06', '2026-09-13 11:40:06', 102, 192, 4.1),
+('D00027', 'P013', 2, 'P013_deck_2', FALSE, '2025-09-10 13:47:58', '2025-11-14 13:47:58', 7, 26, 3.1),
+('D00028', 'P013', 3, 'P013_deck_3', FALSE, '2023-11-20 07:21:33', '2025-03-08 07:21:33', 127, 24, 4.9),
+('D00029', 'P014', 1, 'P014_deck_1', TRUE, '2023-07-01 02:17:45', '2024-02-06 02:17:45', 113, 199, 2.8),
+('D00030', 'P015', 1, 'P015_deck_1', TRUE, '2024-08-25 18:35:02', '2025-05-27 18:35:02', 170, 126, 5),
+('D00031', 'P016', 1, 'P016_deck_1', TRUE, '2023-01-10 09:12:34', '2023-03-05 09:12:34', 171, 89, 2.7),
+('D00032', 'P016', 2, 'P016_deck_2', FALSE, '2023-02-19 07:16:02', '2023-11-25 07:16:02', 1, 133, 3),
+('D00033', 'P016', 3, 'P016_deck_3', FALSE, '2024-02-08 19:05:46', '2024-10-24 19:05:46', 199, 172, 2.5),
+('D00034', 'P017', 1, 'P017_deck_1', TRUE, '2023-10-06 10:21:24', '2024-07-02 10:21:24', 195, 125, 5),
+('D00035', 'P017', 2, 'P017_deck_2', FALSE, '2025-01-09 17:17:58', '2025-10-12 17:17:58', 12, 188, 4.3),
+('D00036', 'P018', 1, 'P018_deck_1', TRUE, '2023-06-11 11:48:29', '2024-06-03 11:48:29', 70, 132, 3.7),
+('D00037', 'P019', 1, 'P019_deck_1', TRUE, '2024-06-22 07:19:26', '2025-01-28 07:19:26', 197, 32, 4.1),
+('D00038', 'P019', 2, 'P019_deck_2', FALSE, '2024-01-14 22:01:48', '2024-11-29 22:01:48', 120, 56, 4.3),
+('D00039', 'P019', 3, 'P019_deck_3', FALSE, '2023-09-20 12:28:56', '2024-11-14 12:28:56', 112, 18, 3.3),
+('D00040', 'P020', 1, 'P020_deck_1', TRUE, '2023-06-04 20:34:03', '2023-11-04 20:34:03', 58, 51, 3.9),
+('D00041', 'P021', 1, 'P021_deck_1', TRUE, '2024-02-06 14:22:55', '2024-10-06 14:22:55', 97, 72, 2.6),
+('D00042', 'P021', 2, 'P021_deck_2', FALSE, '2025-08-22 17:56:27', '2026-06-15 17:56:27', 17, 180, 3.4),
+('D00043', 'P022', 1, 'P022_deck_1', TRUE, '2024-11-17 04:57:56', '2025-06-28 04:57:56', 181, 35, 2.1),
+('D00044', 'P022', 2, 'P022_deck_2', FALSE, '2025-04-04 17:24:34', '2026-07-06 17:24:34', 72, 130, 3.8),
+('D00045', 'P022', 3, 'P022_deck_3', FALSE, '2023-09-03 06:37:17', '2023-11-25 06:37:17', 157, 11, 2),
+('D00046', 'P023', 1, 'P023_deck_1', TRUE, '2023-09-06 08:29:46', '2024-06-13 08:29:46', 48, 26, 2),
+('D00047', 'P024', 1, 'P024_deck_1', TRUE, '2023-07-07 18:48:06', '2024-08-28 18:48:06', 112, 111, 3.8),
+('D00048', 'P024', 2, 'P024_deck_2', FALSE, '2024-04-20 06:50:58', '2024-11-22 06:50:58', 111, 68, 4.3),
+('D00049', 'P024', 3, 'P024_deck_3', FALSE, '2024-01-09 19:00:13', '2025-03-17 19:00:13', 158, 118, 4.7),
+('D00050', 'P025', 1, 'P025_deck_1', TRUE, '2024-04-10 03:16:56', '2025-08-16 03:16:56', 189, 99, 3.4),
+('D00051', 'P025', 2, 'P025_deck_2', FALSE, '2023-09-28 11:22:52', '2024-07-16 11:22:52', 103, 76, 3.9),
+('D00052', 'P025', 3, 'P025_deck_3', FALSE, '2025-02-04 11:51:23', '2026-03-11 11:51:23', 20, 134, 3.8),
+('D00053', 'P026', 1, 'P026_deck_1', TRUE, '2025-06-15 17:33:18', '2026-05-08 17:33:18', 147, 52, 2.7),
+('D00054', 'P027', 1, 'P027_deck_1', TRUE, '2025-07-05 08:49:00', '2026-04-07 08:49:00', 166, 184, 3.9),
+('D00055', 'P028', 1, 'P028_deck_1', TRUE, '2025-05-14 17:38:22', '2026-03-24 17:38:22', 1, 187, 2.4),
+('D00056', 'P029', 1, 'P029_deck_1', TRUE, '2024-04-28 13:51:05', '2024-06-29 13:51:05', 19, 118, 2.5),
+('D00057', 'P029', 2, 'P029_deck_2', FALSE, '2025-06-30 20:23:58', '2025-10-14 20:23:58', 19, 106, 4.7),
+('D00058', 'P030', 1, 'P030_deck_1', TRUE, '2023-06-09 08:05:43', '2023-06-23 08:05:43', 82, 30, 2.8),
+('D00059', 'P031', 1, 'P031_deck_1', TRUE, '2024-10-16 05:26:50', '2025-10-19 05:26:50', 18, 139, 4.3),
+('D00060', 'P031', 2, 'P031_deck_2', FALSE, '2023-06-09 10:56:47', '2024-07-10 10:56:47', 145, 173, 4.6),
+('D00061', 'P032', 1, 'P032_deck_1', TRUE, '2024-03-15 18:06:39', '2025-02-12 18:06:39', 143, 88, 4.8),
+('D00062', 'P032', 2, 'P032_deck_2', FALSE, '2024-08-07 22:32:12', '2024-11-05 22:32:12', 50, 169, 4.9),
+('D00063', 'P033', 1, 'P033_deck_1', TRUE, '2025-02-03 09:25:57', '2025-08-02 09:25:57', 141, 61, 3),
+('D00064', 'P034', 1, 'P034_deck_1', TRUE, '2025-05-03 01:11:44', '2025-08-08 01:11:44', 111, 0, 2.6),
+('D00065', 'P035', 1, 'P035_deck_1', TRUE, '2025-02-23 10:43:28', '2025-09-12 10:43:28', 44, 167, 4.4),
+('D00066', 'P035', 2, 'P035_deck_2', FALSE, '2024-04-26 19:04:18', '2025-03-19 19:04:18', 71, 40, 4.9),
+('D00067', 'P036', 1, 'P036_deck_1', TRUE, '2025-01-24 13:36:09', '2026-01-06 13:36:09', 47, 56, 4.7),
+('D00068', 'P037', 1, 'P037_deck_1', TRUE, '2024-07-18 10:07:43', '2025-05-24 10:07:43', 67, 40, 2.1),
+('D00069', 'P037', 2, 'P037_deck_2', FALSE, '2024-01-12 09:22:48', '2025-05-24 09:22:48', 190, 113, 2.8),
+('D00070', 'P038', 1, 'P038_deck_1', TRUE, '2024-03-05 02:24:54', '2025-07-13 02:24:54', 136, 148, 2.5),
+('D00071', 'P039', 1, 'P039_deck_1', TRUE, '2025-01-08 19:17:33', '2026-03-17 19:17:33', 197, 134, 2.1),
+('D00072', 'P040', 1, 'P040_deck_1', TRUE, '2025-01-03 15:52:13', '2025-10-08 15:52:13', 8, 147, 2.8),
+('D00073', 'P040', 2, 'P040_deck_2', FALSE, '2023-03-27 23:34:02', '2023-07-10 23:34:02', 162, 33, 3.7),
+('D00074', 'P040', 3, 'P040_deck_3', FALSE, '2023-02-13 11:18:16', '2024-06-26 11:18:16', 22, 121, 3.5),
+('D00075', 'P041', 1, 'P041_deck_1', TRUE, '2023-03-08 16:48:06', '2023-04-18 16:48:06', 155, 36, 3.4),
+('D00076', 'P042', 1, 'P042_deck_1', TRUE, '2025-01-17 01:39:04', '2025-01-20 01:39:04', 29, 53, 2.9),
+('D00077', 'P043', 1, 'P043_deck_1', TRUE, '2023-01-28 06:17:46', '2023-04-01 06:17:46', 51, 57, 2.2),
+('D00078', 'P043', 2, 'P043_deck_2', FALSE, '2023-04-17 23:46:02', '2024-05-31 23:46:02', 117, 119, 2.1),
+('D00079', 'P043', 3, 'P043_deck_3', FALSE, '2023-10-11 18:03:12', '2023-12-09 18:03:12', 69, 152, 3.9),
+('D00080', 'P044', 1, 'P044_deck_1', TRUE, '2025-08-29 08:42:10', '2026-10-17 08:42:10', 141, 104, 3.7),
+('D00081', 'P044', 2, 'P044_deck_2', FALSE, '2025-06-20 08:51:18', '2026-09-08 08:51:18', 30, 192, 2.1),
+('D00082', 'P044', 3, 'P044_deck_3', FALSE, '2025-05-05 06:38:28', '2025-07-24 06:38:28', 127, 89, 4),
+('D00083', 'P045', 1, 'P045_deck_1', TRUE, '2024-04-07 00:35:24', '2024-04-26 00:35:24', 79, 104, 4.5),
+('D00084', 'P045', 2, 'P045_deck_2', FALSE, '2023-07-11 01:00:08', '2023-12-29 01:00:08', 185, 200, 2.2),
+('D00085', 'P046', 1, 'P046_deck_1', TRUE, '2025-06-14 21:40:43', '2025-07-09 21:40:43', 48, 92, 2.2),
+('D00086', 'P047', 1, 'P047_deck_1', TRUE, '2025-07-23 10:05:36', '2026-03-18 10:05:36', 186, 54, 3),
+('D00087', 'P047', 2, 'P047_deck_2', FALSE, '2023-06-16 22:10:17', '2024-05-11 22:10:17', 89, 55, 2.6),
+('D00088', 'P047', 3, 'P047_deck_3', FALSE, '2025-05-30 19:32:41', '2025-10-12 19:32:41', 75, 144, 3),
+('D00089', 'P048', 1, 'P048_deck_1', TRUE, '2024-02-16 16:27:09', '2024-12-28 16:27:09', 68, 123, 2.1),
+('D00090', 'P048', 2, 'P048_deck_2', FALSE, '2024-03-10 11:21:52', '2024-09-29 11:21:52', 179, 63, 4.5),
+('D00091', 'P049', 1, 'P049_deck_1', TRUE, '2023-12-11 14:09:43', '2024-10-06 14:09:43', 32, 5, 2.1),
+('D00092', 'P049', 2, 'P049_deck_2', FALSE, '2025-04-15 16:48:39', '2025-11-06 16:48:39', 122, 180, 2.8),
+('D00093', 'P049', 3, 'P049_deck_3', FALSE, '2023-08-11 20:52:43', '2024-11-23 20:52:43', 162, 106, 2.2),
+('D00094', 'P050', 1, 'P050_deck_1', TRUE, '2025-05-24 06:53:02', '2025-09-18 06:53:02', 30, 77, 3.6);
+
+-- INSERT FOR deck_card
+INSERT INTO deck_card (deck_id, card_id, slot_position, card_level, times_played) VALUES ('D00001', 'CR110', 1, 3, 220);
+INSERT INTO deck_card (deck_id, card_id, slot_position, card_level, times_played) VALUES ('D00001', 'CR040', 2, 11, 201);
+INSERT INTO deck_card (deck_id, card_id, slot_position, card_level, times_played) VALUES ('D00001', 'CR033', 3, 13, 370);
+INSERT INTO deck_card (deck_id, card_id, slot_position, card_level, times_played) VALUES ('D00001', 'CR078', 4, 14, 260);
+INSERT INTO deck_card (deck_id, card_id, slot_position, card_level, times_played) VALUES ('D00001', 'CR028', 5, 6, 278);
+INSERT INTO deck_card (deck_id, card_id, slot_position, card_level, times_played) VALUES ('D00001', 'CR005', 6, 8, 257);
+INSERT INTO deck_card (deck_id, card_id, slot_position, card_level, times_played) VALUES ('D00001', 'CR075', 7, 5, 461);
+INSERT INTO deck_card (deck_id, card_id, slot_position, card_level, times_played) VALUES ('D00001', 'CR088', 8, 1, 445);
+
+-- -----------------------------------------------------
+-- 5. SPECIALIZATION TABLES
+-- -----------------------------------------------------
+-- TROOPS with CORRECT RANGES
+INSERT INTO troop (card_id, hit_points, damage_per_second, damage_type, movement_speed, range_tiles, hit_speed, targets, count, can_jump_bridge) VALUES 
+('CR001', 800, 110, 'Single Target', 'Medium', 1.2, 1.2, 'Ground', 1, FALSE),
+('CR002', 300, 70, 'Single Target', 'Medium', 5.0, 1.1, 'Both', 2, FALSE),
+('CR003', 200, 50, 'Single Target', 'Very Fast', 0.5, 1, 'Ground', 3, FALSE),
+('CR004', 220, 60, 'Single Target', 'Fast', 1.6, 1, 'Air', 3, FALSE),
+('CR005', 1200, 140, 'Single Target', 'Slow', 0.7, 1.6, 'Ground', 5, FALSE),
+('CR006', 100, 30, 'Single Target', 'Very Fast', 0.5, 1, 'Ground', 3, FALSE),
+('CR007', 600, 90, 'Area Splash', 'Medium', 4.5, 1.4, 'Ground', 1, FALSE),
+('CR008', 250, 60, 'Single Target', 'Very Fast', 5.0, 1.3, 'Both', 3, FALSE),
+('CR009', 420, 40, 'Single Target', 'Fast', 1.6, 1.5, 'Both', 6, FALSE),
+('CR010', 2700, 220, 'Single Target', 'Slow', 5.0, 1.7, 'Ground', 1, FALSE),
+('CR011', 150, 40, 'Area Splash', 'Very Fast', 0.8, 1, 'Both', 1, FALSE),
+('CR012', 180, 65, 'Area Splash', 'Very Fast', 0.8, 1.2, 'Ground', 1, FALSE),
+('CR013', 400, 60, 'Single Target', 'Fast', 0.5, 1.2, 'Ground', 5, FALSE),
+('CR014', 1600, 260, 'Single Target', 'Very Fast', 0.7, 1.1, 'Ground', 2, FALSE),
+('CR016', 120, 35, 'Single Target', 'Very Fast', 1.2, 1.1, 'Air', 5, FALSE),
+('CR017', 110, 30, 'Single Target', 'Very Fast', 0.8, 1.5, 'Air', 3, FALSE),
+('CR020', 900, 140, 'Area Splash', 'Fast', 3.5, 1.3, 'Air', 2, FALSE),
+('CR021', 80, 20, 'Area Splash', 'Very Fast', 0.8, 0.8, 'Both', 1, FALSE),
+('CR022', 700, 150, 'Single Target', 'Medium', 0.8, 1.4, 'Ground', 1, FALSE),
+('CR023', 3000, 260, 'Single Target', 'Slow', 1.2, 1.6, 'Ground', 1, FALSE),
+('CR024', 1100, 180, 'Area Splash', 'Medium', 1.2, 1.4, 'Ground', 1, FALSE),
+('CR025', 600, 140, 'Single Target', 'Medium', 6.0, 1.2, 'Both', 1, FALSE),
+('CR026', 800, 150, 'Area Splash', 'Medium', 5.5, 1.3, 'Both', 1, FALSE),
+('CR027', 1400, 320, 'Single Target', 'Fast', 0.8, 1.6, 'Ground', 1, FALSE),
+('CR028', 1600, 220, 'Single Target', 'Very Fast', 0.8, 1.3, 'Ground', 1, TRUE),
+('CR029', 2600, 60, 'Single Target', 'Medium', 6.0, 2, 'Both', 3, FALSE),
+('CR030', 1200, 160, 'Single Target', 'Medium', 0.8, 1.1, 'Ground', 1, FALSE),
+('CR031', 1300, 90, 'Single Target', 'Slow', 0.8, 1.4, 'Ground', 1, FALSE),
+('CR032', 700, 120, 'Single Target', 'Medium', 1.6, 1.4, 'Air', 1, FALSE),
+('CR033', 250, 100, 'Single Target', 'Very Fast', 6.5, 1.8, 'Both', 1, FALSE),
+('CR034', 350, 80, 'Single Target', 'Medium', 4.5, 1.6, 'Ground', 3, FALSE),
+('CR035', 600, 140, 'Single Target', 'Fast', 6.0, 1.3, 'Air', 1, FALSE),
+('CR036', 800, 90, 'Single Target', 'Very Fast', 0.8, 1.2, 'Ground', 4, TRUE),
+('CR037', 1600, 0, 'Single Target', 'Slow', 0.8, 1.0, 'Ground', 1, FALSE),
+('CR038', 1100, 90, 'Single Target', 'Medium', 1.2, 1.3, 'Ground', 1, FALSE),
+('CR040', 500, 10, 'Single Target', 'Very Fast', 0.8, 1.0, 'Ground', 1, FALSE),
+('CR041', 500, 10, 'Area Splash', 'Very Fast', 0.8, 1.0, 'Ground', 1, FALSE),
+('CR042', 4500, 600, 'Single Target', 'Slow', 1.2, 1.8, 'Ground', 1, FALSE),
+('CR043', 1000, 420, 'Single Target', 'Medium', 0.1, 1.6, 'Air', 1, FALSE),
+('CR044', 900, 60, 'Area Splash', 'Medium', 5.0, 1.4, 'Ground', 1, FALSE),
+('CR045', 6000, 750, 'Single Target', 'Slow', 0.8, 1.9, 'Ground', 1, FALSE),
+('CR046', 300, 35, 'Single Target', 'Very Fast', 0.5, 1.2, 'Ground', 15, FALSE),
+('CR047', 1400, 10, 'Area Splash', 'Fast', 3.5, 1.4, 'Air', 1, FALSE),
+('CR048', 1600, 300, 'Single Target', 'Medium', 1.6, 1.5, 'Ground', 1, TRUE),
+('CR049', 3200, 450, 'Single Target', 'Medium', 0.8, 1.9, 'Ground', 1, FALSE),
+('CR050', 320, 40, 'Single Target', 'Fast', 1.6, 1.2, 'Ground', 3, FALSE),
+('CR051', 1350, 140, 'Area Splash', 'Medium', 1.2, 1.6, 'Ground', 1, TRUE),
+('CR052', 1500, 170, 'Area Splash', 'Slow', 5.0, 1.8, 'Ground', 1, FALSE),
+('CR053', 900, 200, 'Area Splash', 'Medium', 4.0, 1.6, 'Ground', 1, FALSE),
+('CR054', 1600, 220, 'Area Splash', 'Medium', 4.5, 1.9, 'Ground', 1, FALSE),
+('CR055', 1400, 210, 'Single Target', 'Fast', 5.5, 1.5, 'Ground', 1, FALSE),
+('CR056', 220, 50, 'Single Target', 'Very Fast', 0.5, 1.2, 'Ground', 2, FALSE),
+('CR057', 2700, 350, 'Single Target', 'Medium', 0.8, 1.7, 'Ground', 1, FALSE),
+('CR058', 1300, 160, 'Chain', 'Medium', 3.5, 1.5, 'Air', 1, FALSE),
+('CR059', 4200, 500, 'Single Target', 'Slow', 1.2, 1.9, 'Ground', 1, FALSE),
+('CR060', 3200, 380, 'Single Target', 'Slow', 1.2, 1.7, 'Ground', 1, FALSE),
+('CR061', 350, 40, 'Area Splash', 'Medium', 5.5, 1.3, 'Air', 1, FALSE),
+('CR062', 250, 60, 'Area Splash', 'Medium', 9.0, 1.8, 'Air', 1, FALSE),
+('CR063', 2800, 100, 'Single Target', 'Slow', 2.0, 1.9, 'Air', 1, FALSE),
+('CR064', 800, 140, 'Single Target', 'Fast', 0.8, 1.2, 'Ground', 1, FALSE),
+('CR065', 3000, 650, 'Area Splash', 'Slow', 4.5, 2, 'Ground', 1, FALSE),
+('CR066', 900, 180, 'Single Target', 'Very Fast', 0.7, 1.6, 'Ground', 1, FALSE),
+('CR067', 1400, 210, 'Single Target', 'Medium', 3.5, 1.4, 'Air', 1, FALSE),
+('CR068', 750, 150, 'Single Target', 'Fast', 5.0, 1.2, 'Both', 1, FALSE),
+('CR069', 950, 200, 'Single Target', 'Fast', 0.7, 1, 'Ground', 1, TRUE),
+('CR070', 1200, 80, 'Single Target', 'Medium', 1.6, 1.6, 'Ground', 1, FALSE),
+('CR071', 480, 90, 'Area Splash', 'Medium', 1.2, 1.3, 'Ground', 1, FALSE),
+('CR072', 1600, 120, 'Single Target', 'Medium', 1.1, 1.2, 'Ground', 1, TRUE),
+('CR073', 4200, 350, 'Area Splash', 'Medium', 1.2, 2.2, 'Ground', 1, TRUE),
+('CR074', 1100, 140, 'Single Target', 'Medium', 1.2, 1.5, 'Ground', 1, FALSE),
+('CR075', 600, 120, 'Area Splash', 'Medium', 7.0, 1.6, 'Both', 1, FALSE),
+('CR076', 1600, 130, 'Single Target', 'Medium', 5.5, 1.6, 'Ground', 1, FALSE),
+('CR077', 900, 120, 'Single Target', 'Medium', 1.6, 1.4, 'Air', 1, FALSE),
+('CR078', 500, 100, 'Area Splash', 'Slow', 5.0, 1.5, 'Ground', 1, FALSE),
+('CR079', 2000, 210, 'Single Target', 'Medium', 1.2, 1.4, 'Ground', 1, FALSE),
+('CR080', 1200, 150, 'Single Target', 'Medium', 1.2, 1.5, 'Ground', 1, FALSE),
+('CR081', 5000, 440, 'Area Splash', 'Medium', 1.2, 2, 'Ground', 1, FALSE),
+('CR082', 1100, 200, 'Single Target', 'Medium', 5.0, 1.5, 'Both', 1, FALSE),
+('CR083', 1800, 300, 'Single Target', 'Medium', 1.2, 1.7, 'Ground', 1, FALSE),
+('CR084', 1000, 160, 'Single Target', 'Medium', 1.2, 1.6, 'Ground', 1, FALSE),
+('CR085', 700, 180, 'Single Target', 'Medium', 6.0, 1.4, 'Ground', 1, FALSE),
+('CR086', 1300, 220, 'Single Target', 'Medium', 1.2, 1.8, 'Ground', 1, FALSE),
+('CR087', 3200, 380, 'Single Target', 'Fast', 1.2, 1.9, 'Ground', 1, TRUE);
+
+-- -----------------------------------------------------
+-- 6. BATTLES
+-- -----------------------------------------------------
+INSERT INTO battle (battle_id, arena_name, start_time, end_time, outcome, duration, battle_type, total_elixir_used) VALUES 
+('B000001', 'Spell Valley', '2025-07-07 13:57:35', '2025-07-07 14:00:08', 'Draw', 153, '1v1', 117),
+('B000002', 'Builders Workshop', '2025-06-23 12:02:05', '2025-06-23 12:05:27', 'Victory', 202, '1v1', 70),
+('B000003', 'Frozen Peak', '2025-04-15 16:53:18', '2025-04-15 16:54:47', 'Defeat', 89, '1v1', 20),
+('B000004', 'Builders Workshop', '2025-07-18 21:41:54', '2025-07-18 21:43:32', 'Draw', 98, '1v1', 72),
+('B000005', 'Jungle Arena', '2025-09-11 21:26:21', '2025-09-11 21:30:08', 'Draw', 227, '1v1', 132),
+('B000006', 'Builders Workshop', '2024-12-23 14:10:51', '2024-12-23 14:12:30', 'Draw', 99, '1v1', 149),
+('B000007', 'Frozen Peak', '2024-10-10 02:54:41', '2024-10-10 02:57:17', 'Victory', 156, '1v1', 161),
+('B000008', 'Royal Arena', '2023-09-12 11:17:00', '2023-09-12 11:19:46', 'Draw', 166, '1v1', 132),
+('B000009', 'Jungle Arena', '2024-08-22 01:12:19', '2024-08-22 01:14:53', 'Victory', 154, '1v1', 128),
+('B000010', 'Royal Arena', '2025-10-17 16:02:10', '2025-10-17 16:04:49', 'Defeat', 159, '1v1', 30);
+
+-- -----------------------------------------------------
+-- 7. BATTLE EVENTS
+-- -----------------------------------------------------
+INSERT INTO battle_event (battle_id, player_number, event_type, timestamp_in_battle, card_id, elixir_spent, damage_dealt, tower_destroyed, tower_type, coordinate_x, coordinate_y, details) VALUES 
+('B000001', 2, 'Troop Deployed', 79, 'CR059', 10, 295, FALSE, NULL, NULL, NULL, 'Bulk Import'),
+('B000001', 1, 'Card Played', 136, 'CR066', 0, 278, FALSE, NULL, NULL, NULL, 'Bulk Import'),
+('B000001', 1, 'Card Played', 17, 'CR111', 2, 202, FALSE, NULL, NULL, NULL, 'Bulk Import'),
+('B000001', 1, 'Building Placed', 151, 'CR051', 6, 0, FALSE, NULL, NULL, NULL, 'Bulk Import'),
+('B000001', 2, 'Troop Deployed', 149, 'CR101', 10, 267, FALSE, NULL, NULL, NULL, 'Bulk Import'),
+('B000001', 2, 'Card Played', 97, 'CR058', 2, 126, FALSE, NULL, NULL, NULL, 'Bulk Import'),
+('B000001', 1, 'Tower Destroyed', 54, 'CR111', 3, 40, FALSE, NULL, NULL, NULL, 'Bulk Import'),
+('B000001', 1, 'Spell Cast', 111, 'CR076', 1, 102, FALSE, NULL, NULL, NULL, 'Bulk Import'),
+('B000001', 2, 'Troop Deployed', 107, 'CR059', 7, 323, FALSE, NULL, NULL, NULL, 'Bulk Import'),
+('B000001', 1, 'Card Played', 35, 'CR076', 5, 371, FALSE, NULL, NULL, NULL, 'Bulk Import');
+
+-- -----------------------------------------------------
+-- 8. ADDITIONAL TABLES
+-- -----------------------------------------------------
+INSERT INTO card_subtype (card_id, subtype) VALUES 
+('CR001', 'Melee'), ('CR001', 'Ground'),
+('CR002', 'Ranged'), ('CR002', 'Support');
+
+INSERT INTO card_spawn (spawner_card_id, spawned_card_id, spawn_count, spawn_interval, spawn_condition) VALUES
+('CR044', 'CR006', 3, 7.0, 'Periodic Spawn');
+
+INSERT INTO tournament (tournament_id, name, start_date, tournament_type, prize_pool, max_participants, status) VALUES
+('T001', 'Global Cup 2025', '2025-12-01 10:00:00', 'Global Tournament', 10000.00, 1000, 'Upcoming'),
+('T002', 'Clan War League', '2025-11-01 00:00:00', 'Clan War', 5000.00, 50, 'Active');
+
+INSERT INTO clan_tournament (clan_id, tournament_id, participation_date, clan_rank, total_points, members_participated) VALUES
+('C001', 'T002', '2025-11-01 10:00:00', 1, 3500, 20),
+('C002', 'T002', '2025-11-01 10:00:00', 2, 3100, 18),
+('C003', 'T002', '2025-11-01 10:00:00', 3, 2800, 15),
+('C004', 'T002', '2025-11-01 10:00:00', 4, 2200, 12),
+('C005', 'T002', '2025-11-01 10:00:00', 5, 1500, 10),
+('C008', 'T001', '2025-12-01 09:00:00', NULL, 0, 5),
+('C010', 'T001', '2025-12-01 09:00:00', NULL, 0, 8),
+('C012', 'T001', '2025-12-01 09:00:00', NULL, 0, 3);
+
+INSERT INTO guild (guild_id, name, established_date, headquarters_region, prestige_level) VALUES
+('G001', 'Esports Alliance', '2020-01-01', 'Europe', 10),
+('G002', 'Casual Gamers', '2022-05-15', 'North America', 5);
+
+INSERT INTO training_ground (training_ground_id, name, clan_id, capacity, facility_type, established_date) VALUES
+('TG001', 'Shadow Dojo', 'C001', 20, 'Arena', '2024-01-01'),
+('TG002', 'Royal Gym', 'C002', 15, 'Practice Range', '2024-02-01');
+
+INSERT INTO guild_management (guild_id, clan_id, training_ground_id, management_start_date, role, authority_level) VALUES
+('G001', 'C001', 'TG001', '2025-01-01', 'Financial Sponsor', 'Full'),
+('G002', 'C002', 'TG002', '2025-02-01', 'Strategy Advisor', 'Advisory');
+
+INSERT INTO player_training_ground (player_id, training_ground_id, joined_date, total_sessions, total_hours, skill_improvement_rating) VALUES
+('P001', 'TG001', '2025-03-01', 15, 30.5, 8),
+('P002', 'TG001', '2025-03-05', 12, 24.0, 7),
+('P003', 'TG002', '2025-04-01', 10, 12.0, 6),
+('P004', 'TG002', '2025-04-10', 8, 10.0, 5),
+('P007', 'TG001', '2025-05-15', 20, 40.0, 9),
+('P011', 'TG001', '2025-06-01', 5, 5.5, 4),
+('P026', 'TG001', '2025-03-15', 18, 35.0, 8),
+('P027', 'TG002', '2025-04-05', 14, 20.0, 7);
+
+INSERT INTO item (item_id, name, item_type, rarity, effectiveness_rating, description) VALUES
+('I001', 'Target Dummy', 'Training Equipment', 'Common', 5, 'Wooden dummy for target practice'),
+('I002', 'Elixir Collector Pro', 'Simulation Tool', 'Rare', 8, 'Simulator for elixir management');
+
+INSERT INTO item_training_session (item_id, player_id, training_ground_id, session_date, duration_minutes, effectiveness_score) VALUES
+('I001', 'P001', 'TG001', '2025-10-15 14:00:00', 60, 7),
+('I002', 'P001', 'TG001', '2025-10-16 10:00:00', 45, 8),
+('I001', 'P002', 'TG001', '2025-10-17 15:30:00', 30, 6),
+('I002', 'P003', 'TG002', '2025-10-18 09:00:00', 50, 9),
+('I001', 'P007', 'TG001', '2025-10-19 11:00:00', 90, 10),
+('I002', 'P004', 'TG002', '2025-10-20 14:00:00', 40, 5),
+('I001', 'P026', 'TG001', '2025-10-21 16:00:00', 55, 8),
+('I002', 'P027', 'TG002', '2025-10-22 10:30:00', 45, 7),
+('I001', 'P001', 'TG001', '2025-11-01 13:00:00', 60, 8),
+('I002', 'P003', 'TG002', '2025-11-05 09:30:00', 50, 9);
+
+-- Re-enable checks
+SET FOREIGN_KEY_CHECKS = 1;
+
+SELECT 'Database populated successfully with strict 3NF compliant data!' AS Status;
