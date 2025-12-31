@@ -1,6 +1,6 @@
 # Royal Battle Analysts - Database Application
 
-![Mario Coding](assets/mario.gif)
+![Mario Coding](assets/game.gif)
 
 [![Python](https://img.shields.io/badge/Python-3.x-blue?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![MySQL](https://img.shields.io/badge/MySQL-8.0-orange?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com/)
